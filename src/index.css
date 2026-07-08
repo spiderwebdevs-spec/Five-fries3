@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Impact", "Arial Black", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-primary: #000000;
+  --color-bg-surface: #111111;
+  --color-accent-gold: #FFC72C;
+  --color-accent-fire: #FFD54F;
+  --color-accent-cool: #FFA000;
+  --color-text-primary: #F7F3E8;
+  --color-text-muted: #9AA3B8;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+  --animate-neon-pulse: neon-pulse 2s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+  @keyframes neon-pulse {
+    0%, 100% {
+      text-shadow: 0 0 4px rgba(255, 199, 44, 0.4), 0 0 12px rgba(255, 199, 44, 0.2);
+      filter: drop-shadow(0 0 2px rgba(255, 199, 44, 0.3));
+    }
+    50% {
+      text-shadow: 0 0 10px rgba(255, 199, 44, 0.8), 0 0 20px rgba(255, 199, 44, 0.4), 0 0 30px rgba(255, 199, 44, 0.2);
+      filter: drop-shadow(0 0 6px rgba(255, 199, 44, 0.6));
+    }
+  }
+}
+
+/* Custom styles & utilities */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #000000;
+    color: #F7F3E8;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Hide default cursor on desktop when fine pointer is active */
+  @media (pointer: fine) {
+    *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
+  /* Global reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-delay: -1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      background-attachment: initial !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+
+  /* Custom selection */
+  ::selection {
+    background-color: #FFC72C;
+    color: #000000;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #111111;
+    border-radius: 4px;
+    border: 2px solid #000000;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFC72C;
+  }
+}
+
+/* Utilities for neon letters flickers */
+.neon-flicker-slow {
+  animation: flicker 4s infinite alternate;
+}
+
+.neon-flicker-fast {
+  animation: flicker-fast 1s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 4px #FFC72C, 0 0 11px #FFC72C, 0 0 19px #FFC72C, 0 0 40px #FFC72C, 0 0 80px #FFC72C;
+  }
+  20%, 24%, 55% {
+    opacity: 0.3;
+    text-shadow: none;
+  }
+}
+
+@keyframes flicker-fast {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 4px #FFC72C, 0 0 10px #FFC72C, 0 0 20px #FFC72C;
+  }
+  50% {
+    opacity: 0.7;
+    text-shadow: 0 0 2px #FFC72C, 0 0 5px #FFC72C;
+  }
+}
+
+/* Glassmorphism surfaces */
+.glass-panel, .glass-card {
+  background: rgba(14, 14, 14, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 199, 44, 0.15);
+}
+
+.neon-border {
+  border: 1px solid #FFC72C;
+  box-shadow: 0 0 15px rgba(255, 199, 44, 0.2);
+}
+
+.spice-tag {
+  background: #FFC72C;
+  color: #000000;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.stat-badge {
+  background: #111111;
+  border: 1px solid #222222;
+  padding: 4px 12px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.marquee-glow {
+  text-shadow: 0 0 10px rgba(255, 199, 44, 0.5), 0 0 20px rgba(255, 199, 44, 0.3);
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+}
+
+.marquee-content {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+}
+
+/* Sauce drip visual effect on hover */
+.sauce-drip-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.sauce-drip-btn::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: #FFC72C;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateY(0);
+}
+
+.sauce-drip-btn:hover::after {
+  transform: translateY(-8px);
+}
+
+/* Custom shine and slow rotation animations */
+@keyframes shine-anim {
+  0% {
+    transform: translateX(-150%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-12deg);
+  }
+}
+
+.group:hover .group-hover\:animate-shine,
+.animate-shine {
+  animation: shine-anim 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin-slow-anim {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow-anim 12s linear infinite;
+}

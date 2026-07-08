@@ -1,0 +1,6 @@
+{
+  "name": "FIVE FRIES",
+  "description": "Bespoke marketing and menu website for FIVE FRIES - DHA Phase 2, Lahore's legendary loaded-fries shop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
